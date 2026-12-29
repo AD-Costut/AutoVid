@@ -4,7 +4,7 @@ import axios from "axios";
 
 export const isDemo = process.env.REACT_APP_DEMO === "true";
 export const DEMO_MESSAGE =
-  "The AutoVid API is no longer connected, so this online demo can't generate videos. You can run the full project from GitHub.";
+  "The AutoVid APIs are no longer connected, so this online demo can't generate videos. You can run the full project from GitHub.";
 
 export const enterDemo = () => {
   localStorage.setItem("accessToken", "demo");

@@ -6,16 +6,25 @@ const DemoBanner = () => {
   const { pathname } = useLocation();
   if (!isDemo) return null;
 
-  const onLogin = pathname === "/login" || pathname === "/register";
-  return (
-    <div
-      className={`demo-banner${pathname === "/promt-to-video" ? " corner" : ""}`}
-      role="status"
-    >
-      <b>Demo:</b> the API is no longer connected.
-      {onLogin && " Log in with any email and password to look around."}
-    </div>
-  );
+  if (pathname === "/login") {
+    return (
+      <div className="demo-banner" role="status">
+        <b>Online demo.</b> Log in with any email and password, for example{" "}
+        <code>demo@autovid.com</code> and <code>demo</code>.
+      </div>
+    );
+  }
+
+  if (pathname === "/promt-to-video") {
+    return (
+      <div className="demo-banner corner" role="status">
+        <b>The APIs are no longer connected.</b> You can look around, but videos
+        can't be generated.
+      </div>
+    );
+  }
+
+  return null;
 };
 
 export default DemoBanner;
