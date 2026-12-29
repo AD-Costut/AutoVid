@@ -11,14 +11,13 @@
   overflow-wrap: anywhere;
 }
 
-/* Next to the chat, so it does not cover the options or the message box */
+/* In the empty part of the side bar, so it does not cover the chat */
 .demo-banner.corner {
   position: fixed;
-  top: 12px;
-  right: 12px;
+  left: 2vw;
+  bottom: 21vh;
   z-index: 1000;
-  width: 16vw;
-  min-width: 170px;
+  width: 22vw;
   border-radius: 8px;
   text-align: left;
 }

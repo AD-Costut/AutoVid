@@ -1,0 +1,13 @@
+.demo-video {
+  margin-top: 1rem;
+}
+
+.demo-video iframe {
+  display: block;
+  width: 40vw;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-top: 0.5rem;
+  border: 0;
+  border-radius: 8px;
+}

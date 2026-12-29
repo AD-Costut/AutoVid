@@ -24,6 +24,8 @@ import { googleVoices } from "./TextToSpeech";
 import { Filter } from "bad-words";
 import LoadingMessages from "../promt to video/LoadingVideoMessages";
 import axios from "axios";
+import { isDemo, DEMO_MESSAGE } from "../../demo/demo";
+import DemoVideo from "../../demo/DemoVideo";
 
 export default function PromptToVideo() {
   const navigate = useNavigate();
@@ -581,6 +583,8 @@ export default function PromptToVideo() {
                         : "Hi! What kind of video can I help you create today?"} */}
                     </p>
                   )}
+
+                  {isDemo && message.text === DEMO_MESSAGE && <DemoVideo />}
 
                   {message.isBot && i === 0 && (
                     <VideoOptions
