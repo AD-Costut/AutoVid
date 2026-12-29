@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import "../CommonlyUsedStyles/TransparentBox.css";
 import "../CommonlyUsedStyles/PageStyle.css";
 import "./Login&Register.css";
+import { isDemo, enterDemo } from "../../demo/demo";
 import { useGoogleLogin } from "@react-oauth/google";
 
 const clientId =
@@ -102,6 +103,15 @@ const Login = () => {
     },
   });
 
+  const handleGoogleLogin = () => {
+    if (isDemo) {
+      enterDemo();
+      redirectToChatPage();
+      return;
+    }
+    login();
+  };
+
   const handleLogInSubmit = () => {
     setEmailError("");
     setPasswordError("");
@@ -189,7 +199,7 @@ const Login = () => {
             <div className="underline"></div>
           </div>
           <div className="inputs">
-            <button className="google-button" onClick={login}>
+            <button className="google-button" onClick={handleGoogleLogin}>
               <img src={google_icon} alt="Google Icon" />
               <span className="google-text">Login with Google</span>
             </button>

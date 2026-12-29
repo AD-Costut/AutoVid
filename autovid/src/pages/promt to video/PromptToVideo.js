@@ -549,7 +549,7 @@ export default function PromptToVideo() {
                   className="chatImg"
                   src={
                     message.isBot
-                      ? "/TemporaryLogoCircle.jpg"
+                      ? `${process.env.PUBLIC_URL}/TemporaryLogoCircle.jpg`
                       : user?.picture ?? userIcon
                   }
                   alt=""

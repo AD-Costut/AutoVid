@@ -9,6 +9,7 @@ import Register from "./pages/login/Register";
 import { Route, Routes } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import PromptToVideo from "./pages/promt to video/PromptToVideo";
+import DemoBanner from "./demo/DemoBanner";
 import ProtectedRoute from "../src/pages/login/ProtectedRoute";
 
 const clientId =
@@ -39,6 +40,7 @@ function App() {
           }
         />
       </Routes>
+      <DemoBanner />
     </GoogleOAuthProvider>
   );
 }

@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import "./demo/demo";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 import Navbar from "./navigation-bar/Navbar.css";
@@ -12,7 +13,7 @@ const clientId =
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <GoogleOAuthProvider clientId={clientId}>
-    <BrowserRouter>
+    <BrowserRouter basename={process.env.PUBLIC_URL}>
       <App />
     </BrowserRouter>
   </GoogleOAuthProvider>

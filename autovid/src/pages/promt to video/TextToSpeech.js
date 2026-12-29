@@ -1,3 +1,5 @@
+import { isDemo, DEMO_MESSAGE } from "../../demo/demo";
+
 export function textToSpeech(selectElem, buttonElem, textareaElem) {
   selectElem.innerHTML = "";
   Object.entries(googleVoices).forEach(([voiceKey, voiceLabel], i) => {
@@ -10,6 +12,11 @@ export function textToSpeech(selectElem, buttonElem, textareaElem) {
 
     if (!text.trim()) {
       alert("Please enter some text.");
+      return;
+    }
+
+    if (isDemo) {
+      alert(DEMO_MESSAGE);
       return;
     }
 

@@ -21,7 +21,7 @@ const Sidebar = ({
       <div className="upperSide">
         <div className="upperSideTop">
           <span className="brand">AutoVid</span>
-          <img src="/TemporaryLogo.jpg" alt="TemporaryLogo" className="logo" />
+          <img src={`${process.env.PUBLIC_URL}/TemporaryLogo.jpg`} alt="TemporaryLogo" className="logo" />
         </div>
         <button
           className={`midButton ${!isVideoReady ? "locked" : ""}`}
