@@ -6,7 +6,7 @@ AutoVid is a web app that turns a short text prompt into a finished video with a
 
 **[▶ Watch the demo on YouTube](https://www.youtube.com/watch?v=2LzvZG-jAVc)**
 
-This repository contains both parts of the project: the React website in `autovid/` and the Node.js API that generates the videos in `backend/`.
+This repository contains both parts of the project: the React website in `autovid/` and the Node.js API that generates the videos in `backend/`. The backend was moved here from its original repository, **[AutoVid-Backend](https://github.com/AD-Costut/AutoVid-Backend)**.
 
 ## Features
 
