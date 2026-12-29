@@ -29,9 +29,9 @@ This repository contains both parts of the project: the React website in `autovi
 | **Slide Show** | Narration over stock clips that change about every 6 seconds | AI or yours | Found automatically on Pexels |
 | **Reddit Story** | A narrated story with word-by-word subtitles | AI or yours | Video |
 
-| Quiz | Slide Show | Reddit Story |
+| Reddit Story | Slide Show | Quiz |
 |---|---|---|
-| ![Quiz video](docs/images/example-quiz.jpg) | ![Slide Show video](docs/images/example-slideshow.jpg) | ![Reddit Story video](docs/images/example-reddit.jpg) |
+| ![Reddit Story video](docs/images/example-reddit.jpg) | ![Slide Show video](docs/images/example-slideshow.jpg) | ![Quiz video](docs/images/example-quiz.jpg) |
 
 ## How it works
 
