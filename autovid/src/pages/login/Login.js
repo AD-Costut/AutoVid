@@ -130,6 +130,12 @@ const Login = () => {
       return;
     }
 
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(logInEmail)) {
+      setEmailError("❌ Please enter a valid email address.");
+      return;
+    }
+
     if (passwordMissing) {
       setPasswordError("❌ Please enter your password.");
       return;
@@ -298,8 +304,8 @@ const Login = () => {
             </span>
             <div className="submit-container">
               <button
+                type="submit"
                 className="submit-login-button"
-                onClick={handleLogInSubmit}
                 disabled={oneClickOnSubmit}
               >
                 Login
