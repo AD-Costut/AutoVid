@@ -1,0 +1,9 @@
+node_modules/
+.env
+
+# Files created while generating videos
+public/src/audios/
+public/src/subtitles/
+public/src/uploads/
+public/src/uploadsFromAPIs/
+public/src/videos/

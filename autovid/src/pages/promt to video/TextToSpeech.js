@@ -15,7 +15,7 @@ export function textToSpeech(selectElem, buttonElem, textareaElem) {
 
     try {
       const response = await fetch(
-        "https://texttospeech.googleapis.com/v1/text:synthesize?key=REMOVEDxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        `https://texttospeech.googleapis.com/v1/text:synthesize?key=${process.env.REACT_APP_GOOGLE_TTS_KEY}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
