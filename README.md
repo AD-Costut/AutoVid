@@ -111,7 +111,8 @@ Copy `backend/.env.example` to `backend/.env` and fill it in. Keep `PORT=5000`, 
 | Variable | Used for |
 |---|---|
 | `MONGO_URI` | MongoDB connection |
-| `JWT_SECRET` | Signing login tokens |
+| `JWT_SECRET` | Signing login tokens. Use a long random text |
+| `GOOGLE_CLIENT_ID` | Checking Google sign-in. Use the same client ID as the website |
 | `TOGETHER_API_KEY` | Writing scripts |
 | `GOOGLE_TEXT_TO_SPEECH_API` | The voice |
 | `PEXELS_API_KEY` | Slide Show clips |
@@ -137,7 +138,7 @@ Both `npm install` commands are needed. The website opens at `http://localhost:3
 **Optional**
 
 - **Listen button:** copy `autovid/.env.example` to `autovid/.env.local`, add a Google Cloud Text-to-Speech key and restart the website.
-- **Google sign-in:** replace the client ID in `autovid/src/App.js`, `autovid/src/index.js` and `autovid/src/pages/login/Login.js` with your own.
+- **Google sign-in:** replace the client ID in `autovid/src/App.js`, `autovid/src/index.js` and `autovid/src/pages/login/Login.js` with your own, and put it in `GOOGLE_CLIENT_ID` too.
 
 > [!WARNING]
 > Never commit `.env` or `.env.local`. They hold your private keys.
@@ -153,9 +154,9 @@ With the backend running, you can try every route at `http://localhost:5000/api-
 | `POST` | `/auth/google-login` | Logs in with Google |
 | `GET` | `/auth/is-admin` 🔒 | Checks whether the user is an admin |
 | `POST` | `/chat/completions` 🔒 | Generates a video |
-| `GET` | `/api/chatHistory/:userId` | Lists a user's videos |
-| `POST` | `/api/chatHistory` | Saves a video to the history |
-| `DELETE` | `/api/chatHistory/:id` | Deletes a video |
+| `GET` | `/api/chatHistory/:userId` 🔒 | Lists your videos |
+| `POST` | `/api/chatHistory` 🔒 | Saves a video to the history |
+| `DELETE` | `/api/chatHistory/:id` 🔒 | Deletes one of your videos |
 
 🔒 needs an `Authorization: Bearer <token>` header.
 

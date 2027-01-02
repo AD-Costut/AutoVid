@@ -1,11 +1,13 @@
 const express = require("express");
 const router = express.Router();
 const jwt = require("jsonwebtoken");
-const axios = require("axios");
 const User = require("../models/LoginModel");
 const { hashPassword, verifyPassword } = require("../utils/Auth");
-const secretKey = process.env.JWT_SECRET || "secret";
-const { authenticateToken } = require("../utils/MiddlewareAuth");
+const { getGoogleUser } = require("../utils/GoogleAuth");
+const { authenticateToken, secretKey } = require("../utils/MiddlewareAuth");
+
+// Only text is accepted, so a database query can't be sent instead of an email.
+const isText = (value) => typeof value === "string" && value.trim() !== "";
 
 /**
  * @swagger
@@ -33,22 +35,21 @@ const { authenticateToken } = require("../utils/MiddlewareAuth");
  *               password:
  *                 type: string
  *                 example: secret123
- *               isAdmin:
- *                 type: boolean
- *                 example: false
- *               isGoogleUser:
- *                 type: boolean
- *                 example: false
  *     responses:
  *       200:
  *         description: User successfully created
+ *       400:
+ *         description: Email or password is missing
  *       409:
  *         description: Email already in use
  *       500:
  *         description: Server error
  */
 router.post("/register", async (req, res) => {
-  const { email, password, isAdmin = false, isGoogleUser = false } = req.body;
+  const { email, password } = req.body || {};
+
+  if (!isText(email) || !isText(password))
+    return res.status(400).json({ message: "Email and password are required" });
 
   try {
     const existingUser = await User.findOne({ email });
@@ -60,8 +61,6 @@ router.post("/register", async (req, res) => {
     const user = new User({
       email,
       password: hashedPassword,
-      isAdmin,
-      isGoogleUser,
     });
 
     await user.save();
@@ -94,22 +93,27 @@ router.post("/register", async (req, res) => {
  *     responses:
  *       200:
  *         description: Successful login, returns JWT token
+ *       400:
+ *         description: Email or password is missing
  *       401:
- *         description: Invalid password
- *       404:
- *         description: User not found
+ *         description: Email or password is incorrect
  *       500:
  *         description: Server error
  */
 router.post("/login", async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
+
+  if (!isText(email) || !isText(password))
+    return res.status(400).json({ message: "Email and password are required" });
 
   try {
     const user = await User.findOne({ email });
-    if (!user) return res.status(404).json({ message: "User not found" });
 
-    if (!verifyPassword(user.password, password))
-      return res.status(401).json({ message: "Invalid password" });
+    // Accounts made with Google have no password.
+    if (!user || !user.password || !verifyPassword(user.password, password))
+      return res
+        .status(401)
+        .json({ message: "Email or password is incorrect" });
 
     const payload = { id: user._id, email: user.email, isAdmin: user.isAdmin };
     const token = jwt.sign(payload, secretKey, { expiresIn: "1h" });
@@ -166,23 +170,22 @@ router.get("/is-admin", authenticateToken, async (req, res) => {
  *     summary: Login or register user with Google OAuth
  *     tags: [Auth]
  *     requestBody:
- *       description: User info from Google OAuth
+ *       description: Access token from Google OAuth
  *       required: true
  *       content:
  *         application/json:
  *           schema:
  *             type: object
  *             required:
- *               - email
- *               - name
+ *               - accessToken
  *             properties:
- *               email:
+ *               accessToken:
  *                 type: string
- *                 example: user@gmail.com
- *               name:
- *                 type: string
- *                 example: John Doe
  *     responses:
+ *       400:
+ *         description: Access token is missing
+ *       401:
+ *         description: Google did not confirm the user
  *       200:
  *         description: Successful login, returns JWT token and user info
  *         content:
@@ -204,7 +207,25 @@ router.get("/is-admin", authenticateToken, async (req, res) => {
  *         description: Server error
  */
 router.post("/google-login", async (req, res) => {
-  const { email, name } = req.body;
+  const { accessToken } = req.body || {};
+
+  if (!isText(accessToken))
+    return res.status(400).json({ error: "Google access token is required" });
+
+  if (!process.env.GOOGLE_CLIENT_ID)
+    return res
+      .status(500)
+      .json({ error: "GOOGLE_CLIENT_ID is missing. Add it to backend/.env" });
+
+  let googleUser;
+  try {
+    googleUser = await getGoogleUser(accessToken);
+  } catch (err) {
+    console.error("Google login refused:", err.message);
+    return res.status(401).json({ error: "Google did not confirm this user" });
+  }
+
+  const { email, name } = googleUser;
 
   try {
     let user = await User.findOne({ email });

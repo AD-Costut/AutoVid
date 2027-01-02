@@ -409,7 +409,12 @@ export default function PromptToVideo() {
 
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/chatHistory/${userId}`
+          `http://localhost:5000/api/chatHistory/${userId}`,
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+            },
+          }
         );
         console.log("Response received:", res);
 
@@ -456,6 +461,12 @@ export default function PromptToVideo() {
         handleNewVideo();
       } catch (err) {
         console.error("Error fetching labels", err);
+        // The login token lasts 1 hour.
+        if ([401, 403].includes(err.response?.status)) {
+          localStorage.removeItem("accessToken");
+          navigate("/login");
+          return;
+        }
         handleNewVideo();
       }
     };
@@ -511,7 +522,12 @@ export default function PromptToVideo() {
     try {
       if (!chatIdToDelete.startsWith("temp-")) {
         await axios.delete(
-          `http://localhost:5000/api/chatHistory/${chatIdToDelete}`
+          `http://localhost:5000/api/chatHistory/${chatIdToDelete}`,
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("accessToken")}`,
+            },
+          }
         );
       }
 

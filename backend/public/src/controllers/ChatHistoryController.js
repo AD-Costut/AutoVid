@@ -2,6 +2,10 @@ const express = require("express");
 const router = express.Router();
 const GeneratedChatHistorySchema = require("../models/ChatModel");
 const cloudinary = require("../utils/Cloudinary");
+const { authenticateToken } = require("../utils/MiddlewareAuth");
+
+// Every route below needs a login token, and works only on that user's own videos.
+router.use(authenticateToken);
 
 /**
  * @swagger
@@ -9,6 +13,8 @@ const cloudinary = require("../utils/Cloudinary");
  *   post:
  *     summary: Save a generated video record
  *     tags: [GeneratedVideos]
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       description: Data for a newly generated video to be saved
  *       required: true
@@ -16,13 +22,7 @@ const cloudinary = require("../utils/Cloudinary");
  *         application/json:
  *           schema:
  *             type: object
- *             required:
- *               - userId
  *             properties:
- *               userId:
- *                 type: string
- *                 format: ObjectId
- *                 example: 64a8f2f2c9b1a5b123456789
  *               userMessage:
  *                 type: string
  *                 example: "This is the user input message."
@@ -72,7 +72,6 @@ const cloudinary = require("../utils/Cloudinary");
 router.post("/", async (req, res) => {
   try {
     const {
-      userId,
       userMessage,
       voiceChoice = "defaultVoice",
       videoStyle = "defaultStyle",
@@ -83,7 +82,7 @@ router.post("/", async (req, res) => {
     } = req.body;
 
     const newVideo = new GeneratedChatHistorySchema({
-      userId,
+      userId: req.user.id,
       userMessage,
       voiceChoice,
       videoStyle,
@@ -147,6 +146,8 @@ router.post("/", async (req, res) => {
  *   get:
  *     summary: Get all generated videos for a user
  *     tags: [GeneratedVideos]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: userId
@@ -169,6 +170,10 @@ router.post("/", async (req, res) => {
 
 router.get("/:userId", async (req, res) => {
   const { userId } = req.params;
+
+  if (userId !== req.user.id)
+    return res.status(403).json({ error: "You can only see your own videos" });
+
   try {
     const videos = await GeneratedChatHistorySchema.find({ userId }).sort({
       createdAt: -1,
@@ -187,6 +192,8 @@ router.get("/:userId", async (req, res) => {
  *     summary: Delete a video by its ID
  *     tags:
  *       - Chat History
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -229,7 +236,10 @@ router.get("/:userId", async (req, res) => {
 router.delete("/:id", async (req, res) => {
   const { id } = req.params;
   try {
-    const videoDoc = await GeneratedChatHistorySchema.findByIdAndDelete(id);
+    const videoDoc = await GeneratedChatHistorySchema.findOneAndDelete({
+      _id: id,
+      userId: req.user.id,
+    });
     if (!videoDoc) {
       return res.status(404).json({ message: "Video not found" });
     }
@@ -245,7 +255,6 @@ router.delete("/:id", async (req, res) => {
     if (publicId) {
       await cloudinary.uploader.destroy(publicId, { resource_type: "video" });
     }
-    await GeneratedChatHistorySchema.findByIdAndDelete(id);
 
     res
       .status(200)

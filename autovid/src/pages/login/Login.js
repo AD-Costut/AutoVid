@@ -52,24 +52,13 @@ const Login = () => {
       setPasswordError("");
 
       try {
-        const userInfoResponse = await fetch(
-          "https://www.googleapis.com/oauth2/v3/userinfo",
-          {
-            headers: {
-              Authorization: `Bearer ${tokenResponse.access_token}`,
-            },
-          }
-        );
-        const userData = await userInfoResponse.json();
-
         const backendResponse = await fetch(
           "http://localhost:5000/auth/google-login",
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              email: userData.email,
-              name: userData.name,
+              accessToken: tokenResponse.access_token,
             }),
           }
         );

@@ -1,5 +1,10 @@
 const jwt = require("jsonwebtoken");
-const secretKey = process.env.JWT_SECRET || "secret";
+const secretKey = process.env.JWT_SECRET;
+
+// Without a private secret, anyone could make their own login tokens.
+if (!secretKey) {
+  throw new Error("JWT_SECRET is missing. Add it to backend/.env");
+}
 
 function authenticateToken(req, res, next) {
   const authHeader = req.headers["authorization"];
@@ -14,4 +19,4 @@ function authenticateToken(req, res, next) {
   });
 }
 
-module.exports = { authenticateToken };
+module.exports = { authenticateToken, secretKey };
