@@ -10,7 +10,13 @@
 ![Python](https://img.shields.io/badge/Python-Whisper-6A55FF?style=for-the-badge&logo=python&logoColor=white&labelColor=05082B)
 ![FFmpeg](https://img.shields.io/badge/FFmpeg-video-6A55FF?style=for-the-badge&logo=ffmpeg&logoColor=white&labelColor=05082B)
 
-**[Watch the full demo](https://www.youtube.com/watch?v=2LzvZG-jAVc)** · **[Try it online](https://ad-costut.github.io/AutoVid/)** · **[How it works](#how-it-works)** · **[Run it locally](#run-it-locally)** · **[API](#api)**
+<p align="center">
+<a href="https://www.youtube.com/watch?v=2LzvZG-jAVc"><img src="docs/images/btn-demo.svg" height="38" alt="Watch the full demo"></a>
+<a href="https://ad-costut.github.io/AutoVid/"><img src="docs/images/btn-online.svg" height="38" alt="Try it online"></a>
+<a href="#how-it-works"><img src="docs/images/btn-how.svg" height="38" alt="How it works"></a>
+<a href="#run-it-locally"><img src="docs/images/btn-run.svg" height="38" alt="Run it locally"></a>
+<a href="#api"><img src="docs/images/btn-api.svg" height="38" alt="API"></a>
+</p>
 
 </div>
 
